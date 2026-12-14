@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOSA Study Hub</title>
+<meta name="description" content="Study notes, flashcards, practice quizzes, mock tests, skill checklists and videos for HOSA competitive events and the Anatomage Tournament.">
+<meta name="theme-color" content="#13284f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HOSA Study">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool for teens: clear, encouraging, quick to use on a phone
+   IDEA a pocket study deck: each event is a colored card you pick up, with its test plan printed on it
+   PICTURE the grid of event cards, each with its own test-plan bar and your progress
+   COLOUR white ground, HOSA navy band, one strong color per event, green and red for right and wrong
+   TYPE Archivo 800 + Atkinson Hyperlegible Next
+   LAYOUT laptop: navy band with key dates, then event cards two across in two groups; phone: stacked cards */
+:root{color-scheme:light;--ff:"Atkinson Hyperlegible Next",Verdana,sans-serif;--bg:#ffffff;--ink:#0f1b33;--mut:#4a5670;--line:#d6dce8;--surf:#f1f4f9;--navy:#13284f;--ok:#17703a;--okb:#e3f4e9;--no:#b42029;--nob:#fbe6e7;--flag:#e09a00;--ev:#13284f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1328;--ink:#eef2fb;--mut:#a9b4cc;--line:#28334f;--surf:#141e38;--navy:#101e3d;--ok:#63d391;--okb:#12331f;--no:#ff8188;--nob:#3a161a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1328;--ink:#eef2fb;--mut:#a9b4cc;--line:#28334f;--surf:#141e38;--navy:#101e3d;--ok:#63d391;--okb:#12331f;--no:#ff8188;--nob:#3a161a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:17px}
+html.lg{font-size:20px}
+body{background:var(--bg);color:var(--ink);font:1rem/1.55 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:inherit}
+button{font-family:inherit}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1100px;margin:0 auto}
+.top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+.top h1{font-size:clamp(36px,7vw,56px)}
+.top p{margin:10px 0 0;max-width:62ch;color:#d3dcf0}
+.toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sz{flex:none;background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:12px;min-height:44px;min-width:56px;font:700 .95rem/1 var(--ff);cursor:pointer}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:22px}
+.dates div{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.dates b{display:block;font-size:1.05rem}
+.dates span{font-size:.85rem;color:#c9d3ea}
+.dnote{font-size:.8rem;color:#c9d3ea;margin-top:8px}
+.grp{margin:8px 0 14px;font-size:1.35rem}
+.grp+p{margin:-6px 0 14px;color:var(--mut);font-size:.92rem}
+.evs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:30px}
+@media(min-width:640px){.evs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.evc{display:flex;flex-direction:column;gap:10px;background:var(--c);color:#fff;border-radius:20px;padding:20px;text-decoration:none;min-height:200px;transition:transform .15s}
+.evc:hover{transform:translateY(-3px)}
+.evc:focus-visible,.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.tabs a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.evc h2{font-size:clamp(1.45rem,3.6vw,1.8rem)}
+.ic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.evc .meta{font-weight:600;font-size:.95rem}
+.mini{display:flex;gap:3px;height:11px;border-radius:6px;overflow:hidden;margin-top:auto}
+.mini span{display:block;height:100%}
+.evc small{font-size:.82rem;opacity:.95}
+.go{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.tag2{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;margin-top:auto;align-self:flex-start}
+.study{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.study{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+.steps .n{width:36px;height:36px;border-radius:50%;background:var(--ev);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.week div{background:var(--surf);border-radius:10px;padding:10px 6px;text-align:center;font-size:.82rem;line-height:1.3}
+.week b{display:block;font-size:.9rem;margin-bottom:4px}
+.week .hot{background:var(--navy);color:#fff}
+@media(max-width:560px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.note{font-size:.9rem;color:var(--mut)}
+.eh{background:var(--ev);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:16px}
+.eh h1{font-size:clamp(1.9rem,6vw,2.8rem);margin-top:6px}
+.eh .back{text-decoration:none;font-weight:700;display:inline-flex;min-height:44px;align-items:center}
+.eh p{margin:6px 0 0;font-weight:600}
+.tabs{position:sticky;top:0;z-index:5;background:var(--ev);padding-top:env(safe-area-inset-top,0px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-bottom:12px}
+.tabs .in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#fff;text-decoration:none;font-weight:700;padding:9px 15px;border-radius:999px;border:2px solid rgba(255,255,255,.45);min-height:44px;display:flex;align-items:center;font-size:.95rem}
+.tabs a.on{background:#fff;color:var(--ev);border-color:#fff}
+.two{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+h2.s{font-size:1.65rem;margin-bottom:16px}
+h3{font-size:1.18rem;margin-bottom:8px}
+.panel{background:var(--surf);border-radius:16px;padding:18px 20px}
+.facts{display:grid;gap:0;margin:0 0 24px;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+@media(max-width:520px){.facts div{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.row .v{font-size:.88rem;color:var(--mut);white-space:nowrap}
+.bar{grid-column:1/-1;height:12px;background:color-mix(in srgb,var(--ev) 14%,var(--bg));border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ev);border-radius:6px}
+ul.tight{margin:8px 0 0;padding-left:20px}
+ul.tight li{margin-bottom:7px}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 1rem/1.1 var(--ff);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+.btn:hover{border-color:var(--ev)}
+.btn.pri{background:var(--ev);border-color:var(--ev);color:#fff}
+.btn.big{min-height:56px;font-size:1.05rem;flex:1}
+.btn[disabled]{opacity:.45;cursor:default}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:thin}
+.chip{flex:none;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 .88rem var(--ff);cursor:pointer;min-height:44px}
+.chip.on{background:var(--ev);color:#fff;border-color:var(--ev)}
+.fc{max-width:680px;margin:0 auto}
+.card{width:100%;min-height:min(50vh,340px);display:grid;place-items:center;text-align:center;border-radius:22px;border:2px solid var(--line);background:var(--surf);color:var(--ink);padding:28px 22px;cursor:pointer}
+.card .t{font:800 clamp(1.5rem,5.5vw,2.2rem)/1.12 Archivo,sans-serif;letter-spacing:-.02em;display:block}
+.card .d{font-size:clamp(1.05rem,3.4vw,1.25rem);line-height:1.5;display:block}
+.card .h{font-size:.82rem;color:var(--mut);margin-top:14px;display:block}
+.card.flip{background:var(--ev);border-color:var(--ev);color:#fff}
+.card.flip .h{color:rgba(255,255,255,.85)}
+.cnt{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;color:var(--mut);margin:12px 0}
+.qwrap{max-width:760px;margin:0 auto}
+.q{font-size:clamp(1.12rem,3.2vw,1.3rem);font-weight:600;margin:8px 0 18px;line-height:1.4}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 15px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:10px;cursor:pointer}
+.opt:hover{border-color:var(--ev)}
+.opt .L{flex:none;width:30px;height:30px;border-radius:50%;background:var(--surf);display:grid;place-items:center;font-weight:700;font-size:.88rem}
+.opt.sel{border-color:var(--ev);background:color-mix(in srgb,var(--ev) 10%,var(--bg))}
+.opt.sel .L{background:var(--ev);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.ok .L{background:var(--ok);color:var(--bg)}
+.opt.no{border-color:var(--no);background:var(--nob)}
+.opt.no .L{background:var(--no);color:var(--bg)}
+.opt[disabled]{cursor:default}
+.why{background:var(--surf);border-radius:14px;padding:16px;margin:6px 0 16px}
+.why b.ok{color:var(--ok)}
+.why b.no{color:var(--no)}
+.prog{height:8px;background:var(--surf);border-radius:4px;overflow:hidden;margin-bottom:6px}
+.prog i{display:block;height:100%;background:var(--ev)}
+.topics{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:15px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:72px}
+.topic:hover{border-color:var(--ev)}
+.topic b{display:block}
+.topic span{font-size:.85rem;color:var(--mut)}
+.topic .best{font-weight:700;color:var(--ev);white-space:nowrap;font-size:.95rem}
+.topic.all{background:var(--ev);color:#fff;border-color:var(--ev)}
+.topic.all span,.topic.all .best{color:#fff}
+.big{font:800 clamp(3.2rem,12vw,5.2rem)/1 Archivo,sans-serif;letter-spacing:-.03em;color:var(--ev)}
+.clock{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.clock b{font:800 1.45rem/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.clock.low b{color:var(--no)}
+.navg{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:18px}
+.navg button{height:42px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 .88rem var(--ff);cursor:pointer}
+.navg .a{background:color-mix(in srgb,var(--ev) 18%,var(--bg))}
+.navg .f{border-color:var(--flag);box-shadow:inset 0 -4px 0 var(--flag)}
+.navg .c{border-color:var(--ev);border-width:3px}
+.confirm{border:2px solid var(--ev);border-radius:16px;padding:18px;margin:16px 0}
+.rev{border-top:1px solid var(--line);padding:16px 0}
+.rev p{margin:4px 0}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--surf);color:var(--mut)}
+.res{display:grid;gap:10px}
+.res a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:13px 15px;border:2px solid var(--line);border-radius:14px;text-decoration:none}
+.res a:hover{border-color:var(--ev)}
+.res a span{font-size:.88rem;color:var(--mut)}
+.res a em{font-style:normal;font-size:.76rem;font-weight:700;color:var(--ev);grid-row:1/3;grid-column:2;white-space:nowrap;border:2px solid color-mix(in srgb,var(--ev) 40%,transparent);border-radius:999px;padding:3px 9px}
+details{background:var(--surf);border-radius:14px;padding:14px 16px;margin-top:14px}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+.nsec{border-top:1px solid var(--line);padding:18px 0}
+.nsec h3{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.say{flex:none;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font:600 .82rem var(--ff);cursor:pointer}
+.say:hover{border-color:var(--ev)}
+.sk{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.chk{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ev)}
+.chk .p{font-size:.8rem;font-weight:700;color:var(--mut);white-space:nowrap}
+.chk .p.hi{color:var(--ev)}
+.chk.done span:first-of-type{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--surf);border-radius:16px;padding:14px 16px;margin:14px 0}
+.timer b{font:800 2.2rem/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.timer.low b{color:var(--no)}
+.timer.done{background:var(--nob)}
+.timer .tl{flex:1;min-width:8em}
+.tb{display:flex;gap:8px}
+@media(max-width:600px){.tb{width:100%}.tb .btn{flex:1}}
+.score{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:700;margin-top:8px}
+.fld{display:block;margin:12px 0}
+.fld span{display:block;font-weight:700;margin-bottom:6px}
+textarea,input[type=number]{width:100%;font:1rem/1.5 var(--ff);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+input[type=number]{max-width:9em;min-height:48px;font-size:1.1rem}
+textarea:focus,input[type=number]:focus{outline:none;border-color:var(--ev)}
+.rub{display:grid;gap:12px}
+.rub .ri{border:2px solid var(--line);border-radius:14px;padding:12px}
+.rub .lv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rub .lv button{min-width:48px;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 .9rem var(--ff);cursor:pointer}
+.rub .lv button.on{background:var(--ev);border-color:var(--ev);color:#fff}
+.bigq{font:800 clamp(1.4rem,4.5vw,2rem)/1.2 Archivo,sans-serif;letter-spacing:-.01em;margin:10px 0 18px}
+.drill{text-align:center;padding:26px 16px;border-radius:20px;background:var(--surf)}
+.drill .r{font-size:.9rem;color:var(--mut);font-weight:700}
+.drill .w{font:800 clamp(1.6rem,6vw,2.6rem)/1.1 Archivo,sans-serif;margin:10px 0 16px}
+.tbar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--ev) 15%,var(--bg));overflow:hidden;margin:0 auto 16px;max-width:420px}
+.tbar i{display:block;height:100%;background:var(--ev);transition:width .25s linear}
+.load{padding:40px 0;text-align:center;color:var(--mut)}
+.foot{font-size:.85rem;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:600px){.card{min-height:290px}.timer b{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){.evc,.tbar i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="band top"><div class="in"><h1>HOSA Study Hub</h1><p>Loading your events…</p></div></div></div>
+
+<script>
+{
+const ICON = {
+ap: '<path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.7 2.5 5.8 4.8 3.5 7.6 3.5c1.8 0 3.4.9 4.4 2.4 1-1.5 2.6-2.4 4.4-2.4 2.8 0 5.1 2.3 5.1 5.2 0 3.9-3 7.3-9.5 11.8z"/>',
+sm: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+fs: '<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>',
+cps: '<path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.7.5 1.1 1.3 1.1 2.2h5.4c0-.9.4-1.7 1.1-2.2A6.5 6.5 0 0 0 12 2.5z"/>',
+phl: '<path d="M12 2.8c3.3 4.6 6.3 8.2 6.3 11.4a6.3 6.3 0 0 1-12.6 0c0-3.2 3-6.8 6.3-11.4z"/>',
+pt: '<path d="M3 12h18M6.5 7.5v9M17.5 7.5v9M3.5 9.5v5M20.5 9.5v5"/>',
+anat: '<circle cx="12" cy="4.5" r="2.2"/><path d="M8 8.5h8l-1.2 6.2H13V21h-2v-6.3H9.2z"/>',
+lss: '<path d="M2 12h5l2.2-5 3.6 10 2.4-5H22"/>',
+pc: '<path d="M3 6v13M3 15h18v4M21 19v-4M7.5 12.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM11 10.5h6a4 4 0 0 1 4 4"/>'
+};
+const SPK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const T = {start: 'Start here', notes: 'Notes', cards: 'Flashcards', practice: 'Practice', mock: 'Mock test', speed: 'Speed round', skills: 'Skills', case: 'Case practice', round2: 'Round Two', videos: 'Videos'};
+const M = {
+ap: {name: 'Anatomy & Physiology', c: '#a61d4a', kind: 'Solo · written test only', line: 'Round One: 50 questions · 60 minutes', plan: [40, 40, 20], n: 112, tabs: ['start', 'notes', 'cards', 'practice', 'mock', 'videos']},
+sm: {name: 'Sports Medicine', c: '#c2410c', kind: 'Solo · test, then skills', line: 'Round One: 50 questions · 60 minutes', plan: [30, 30, 16, 16, 8], n: 55, tabs: ['start', 'notes', 'cards', 'practice', 'mock', 'skills', 'videos']},
+fs: {name: 'Forensic Science', c: '#1b7353', kind: 'Team of 2 · test, then case study', line: 'Round One: 50 questions · 60 minutes', plan: [10, 20, 20, 10, 10, 10, 10, 10], n: 52, tabs: ['start', 'notes', 'cards', 'practice', 'mock', 'case', 'videos']},
+cps: {name: 'Creative Problem Solving', c: '#3352cc', kind: 'Team of 2–6 · test, then presentation', line: 'Round One: 50 questions · 60 minutes', plan: [26, 24, 10, 20, 20], n: 56, tabs: ['start', 'notes', 'cards', 'practice', 'mock', 'round2', 'videos']},
+phl: {name: 'Phlebotomy', c: '#b42318', kind: 'Solo · test, then skills', line: 'Round One: 50 questions · 60 minutes', plan: [42, 16, 8, 4, 4, 10, 8, 8], n: 60, tabs: ['start', 'notes', 'cards', 'practice', 'mock', 'skills', 'videos']},
+pt: {name: 'Physical Therapy', c: '#0e7490', kind: 'Solo · test, then skills', line: 'Round One: 50 questions · 60 minutes', plan: [14, 10, 16, 16, 14, 14, 16], n: 58, tabs: ['start', 'notes', 'cards', 'practice', 'mock', 'skills', 'videos']},
+anat: {name: 'Anatomage Tournament', c: '#5b21b6', kind: 'Team of 3–4 · run by Anatomage, not HOSA', line: '25 identifications in 5 minutes per round', plan: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10], n: 89, tabs: ['start', 'notes', 'cards', 'practice', 'speed', 'videos']},
+lss: {name: 'Life Support Skills', c: '#a16207', kind: 'Solo · CPR and first aid skills', line: 'No written test · 10 possible skills', n: 35, tabs: ['start', 'skills', 'notes', 'cards', 'practice', 'videos']},
+pc: {name: 'Personal Care', c: '#4d7c0f', kind: 'Solo · patient-care skills', line: 'No written test · 8 possible skills', n: 35, tabs: ['start', 'skills', 'notes', 'cards', 'practice', 'videos']}
+};
+const GROUPS = [
+['HOSA competitive events', 'Each card shows how the event works. Most start with a 50-question, 60-minute online test.', ['ap', 'cps', 'fs', 'lss', 'pc', 'phl', 'pt', 'sm']],
+['Anatomage Tournament', 'Not a HOSA event: a timed team identification contest on the Anatomage Table.', ['anat']]
+];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const LET = 'ABCDEFG';
+const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const icon = (k, sz) => '<svg width="' + (sz || 24) + '" height="' + (sz || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>';
+let S = {m: {}, p: {}, k: {}, sp: {}, sk: {}, tx: {}, ck: {}, big: false};
+try { const r = localStorage.getItem('hosaHub2'); if (r) S = Object.assign(S, JSON.parse(r)); else { const o = localStorage.getItem('hosaHub1'); if (o) { const v = JSON.parse(o); S.k = v.k || {}; } } } catch (e) {}
+let saveT = 0;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem('hosaHub2', JSON.stringify(S)); } catch (e) {} }, 150); };
+if (S.big) document.documentElement.classList.add('lg');
+const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+const speak = t => { if (!canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = .95; speechSynthesis.speak(u); } catch (e) {} };
+const sayBtn = (txt) => canSpeak ? '<button class="say" data-a="say" data-v="' + esc(txt) + '" aria-label="Read aloud">' + SPK + 'Read aloud</button>' : '';
+const DATA = {};
+const app = document.getElementById('app');
+let view = {ev: null, tab: 'home'};
+let fc = null, pq = null, sp = null, skv = null, drill = null, cs = null, r2 = null, tm = null;
+const mk = {}, rub = {};
+const D = () => DATA[view.ev];
+const pane = () => document.getElementById('pane');
+
+function home() {
+  const dates = '<div class="dates"><div><b>Late Jan – Feb 2027</b><span>Washington online Round One testing window. Register for State by Jan 24 to get a test</span></div><div><b>Mar 9–11, 2027</b><span>State Leadership Conference, Spokane Convention Center</span></div><div><b>Jun 22–25, 2027</b><span>International Leadership Conference, Philadelphia</span></div></div><p class="dnote">From Washington HOSA and HOSA’s calendars. Digital uploads for State are due Feb 5. Your advisor confirms your exact test day.</p>';
+  const card = k => {
+    const e = M[k], m = Object.keys(S.m[k] || {}).length, b = (S.k[k] || []).length ? Math.max(...S.k[k]) : null, sb = (S.sp[k] || []).length ? Math.max(...S.sp[k]) : null;
+    const bar = e.plan ? '<div class="mini" aria-hidden="true">' + e.plan.map((p, i) => '<span style="width:' + p + '%;background:rgba(255,255,255,' + Math.max(.3, .95 - i * .09).toFixed(2) + ')"></span>').join('') + '</div>' : '<span class="tag2">' + esc(e.line) + '</span>';
+    return '<a class="evc" href="#' + k + '" style="--c:' + e.c + '"><div class="go"><span class="ic">' + icon(k, 24) + '</span><span>Open →</span></div><h2>' + esc(e.name) + '</h2><div class="meta">' + esc(e.kind) + (e.plan ? '<br>' + esc(e.line) : '') + '</div>' + bar + '<small>' + m + ' of ' + e.n + ' flashcards mastered' + (b !== null ? ' · best mock ' + b + '%' : '') + (sb !== null ? ' · best round ' + sb + ' pts' : '') + '</small></a>';
+  };
+  return '<header class="band top"><div class="in"><div class="toprow"><h1>HOSA Study Hub</h1><button class="sz" data-a="size" aria-label="Change text size">' + (S.big ? 'A−' : 'A+') + '</button></div><p>Pick your event. Each one has what you actually do on competition day, study notes, flashcards, practice quizzes with explanations, timed mock tests, Round Two practice and hand-picked videos.</p>' + dates + '</div></header>'
+    + '<main class="band"><div class="in">' + GROUPS.map(g => '<h2 class="grp">' + esc(g[0]) + '</h2><p>' + esc(g[1]) + '</p><div class="evs">' + g[2].map(card).join('') + '</div>').join('') + '<p class="note">On test events, the bar is the official test plan: wider pieces are worth more questions. Progress saves on this phone or computer only.</p></div></main>'
+    + '<section class="band" id="study" style="--ev:var(--navy);background:var(--surf)"><div class="in study"><div><h2 class="s">How to study (20 minutes a day)</h2><ol class="steps">'
+    + '<li><span class="n">1</span><div><b>Read "Start here" for your event</b>Know what you’ll do on competition day and which topics are worth the most.</div></li>'
+    + '<li><span class="n">2</span><div><b>Read the notes for one topic</b>Short, plain-language summaries of what the test covers.</div></li>'
+    + '<li><span class="n">3</span><div><b>Flashcards, 10 minutes</b>Say the answer out loud before you flip. Tap "Got it" only if you knew it fast.</div></li>'
+    + '<li><span class="n">4</span><div><b>One practice quiz</b>Read every explanation, even on the ones you got right.</div></li>'
+    + '<li><span class="n">5</span><div><b>One mock test or skill run a week</b>Study the topics with the shortest bars first. For skills, have a partner check off the steps.</div></li></ol></div>'
+    + '<div><h3>A sample week</h3><div class="week"><div><b>Mon</b>Notes + cards</div><div><b>Tue</b>Cards + quiz</div><div><b>Wed</b>Videos + cards</div><div><b>Thu</b>Cards + quiz</div><div><b>Fri</b>Skills or weak topics</div><div class="hot"><b>Sat</b>Mock test</div><div><b>Sun</b>Rest</div></div>'
+    + '<div class="panel" style="margin-top:20px"><h3>For advisors</h3><p style="margin:0">Share this page\'s link. Students can tap "Add to Home Screen" so it opens like an app. Practice questions are written from the topics and textbooks in HOSA\'s 2026–27 guidelines; they are not official HOSA test questions. Always check the official guideline (linked in each event) for final rules.</p></div></div></div></section>';
+}
+
+function evHead() {
+  const e = M[view.ev];
+  return '<header class="band eh" style="--ev:' + e.c + '"><div class="in"><div class="toprow"><a class="back" href="#">← All events</a><button class="sz" data-a="size" aria-label="Change text size">' + (S.big ? 'A−' : 'A+') + '</button></div><h1>' + esc(e.name) + '</h1><p>' + esc(e.kind) + ' · ' + esc(e.line) + '</p></div></header>'
+    + '<nav class="tabs" style="--ev:' + e.c + '"><div class="in">' + e.tabs.map(k => '<a href="#' + view.ev + '-' + k + '" class="' + (view.tab === k ? 'on' : '') + '">' + T[k] + '</a>').join('') + '</div></nav>'
+    + '<main class="band" style="--ev:' + e.c + '"><div class="in" id="pane"></div></main>';
+}
+
+function render() {
+  stopTimer();
+  if (!view.ev) { app.innerHTML = home(); document.title = 'HOSA Study Hub'; return; }
+  app.innerHTML = evHead();
+  document.title = M[view.ev].name + ' · HOSA Study Hub';
+  const on = document.querySelector('.tabs a.on'); if (on && on.scrollIntoView) on.scrollIntoView({inline: 'center', block: 'nearest'});
+  if (!DATA[view.ev]) { load(view.ev); return; }
+  draw();
+}
+function load(k) {
+  pane().innerHTML = '<p class="load">Loading ' + esc(M[k].name) + '…</p>';
+  fetch('data/' + k + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { DATA[k] = j; if (view.ev === k) draw(); }).catch(() => { if (view.ev === k) pane().innerHTML = '<div class="panel"><h3>Couldn\'t load this event</h3><p>Check your internet connection and try again.</p><button class="btn pri" data-a="retry">Try again</button></div>'; });
+}
+function draw() {
+  const f = {start: rStart, notes: rNotes, cards: rCards, practice: rPractice, mock: rMock, speed: rSpeed, skills: rSkills, case: rCase, round2: rRound2, videos: rVideos}[view.tab];
+  (f || rStart)();
+}
+
+function rStart() {
+  const d = D(), k = view.ev, e = M[k];
+  const facts = '<dl class="facts">' + d.facts.map(f => '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>').join('') + '</dl>';
+  const steps = '<ol class="steps">' + d.steps.map((s, i) => '<li><span class="n">' + (i + 1) + '</span><div><b>' + esc(s[0]) + '</b>' + esc(s[1]) + '</div></li>').join('') + '</ol>';
+  let right = '';
+  if (d.areas.length && k !== 'anat') {
+    const mx = Math.max(...d.areas.map(a => a[1]));
+    right = '<h2 class="s">What\'s on the test</h2><div class="rows">' + d.areas.map(a => '<div class="row"><span>' + esc(a[0]) + '</span><span class="v">' + a[1] + '% · about ' + Math.round(a[1] / 2) + ' Qs</span><div class="bar"><i style="width:' + (a[1] / mx * 100) + '%"></i></div></div>').join('') + '</div><p class="note">On a 50-question test, every 2% is about one question. Spend your study time the same way.</p>';
+  } else if (k === 'anat') {
+    right = '<h2 class="s">What\'s tested</h2><ul class="tight">' + d.areas.map(a => '<li>' + esc(a[0]) + '</li>').join('') + '</ul><p class="note">Anatomage doesn\'t publish percentages, so this app spreads questions evenly.</p>';
+  } else if (d.skills) {
+    right = '<h2 class="s">The skills</h2><div class="rows">' + d.skills.map((s, i) => '<div class="row"><span>' + esc(s.n) + '</span><span class="v">' + s.t + ' min' + (s.p ? ' · ' + s.p + ' pts' : '') + '</span></div>').join('') + '</div><p class="note">You’ll do the skills your scenario calls for. Practice them all in the Skills tab.</p>';
+  } else if (d.extra && d.extra.rubric) {
+    right = '<h2 class="s">How you\'re scored</h2><div class="rows">' + d.extra.rubric.i.map(it => '<div class="row"><span>' + esc(it[0]) + '</span><span class="v">' + it[1][0] + ' pts</span></div>').join('') + '</div>';
+  }
+  const first = {skills: 'Practice the skills', mock: 'Take a mock test', speed: 'Try a speed round', practice: 'Practice quiz'};
+  const nx = e.tabs.find(t => first[t] && t !== 'practice') || 'practice';
+  const guide = d.res.find(r => r[3] === 'Official' || r[3] === 'PDF');
+  pane().innerHTML = '<div class="two"><div><h2 class="s">What you actually do</h2>' + steps + '<h3 style="margin-top:26px">Quick facts</h3>' + facts + '</div><div>' + right
+    + '<div class="panel" style="margin-top:20px"><h3>Tips from judges and the guidelines</h3><ul class="tight">' + d.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>'
+    + '<div style="margin-top:20px"><h3>Where the content comes from</h3><ul class="tight">' + d.refs.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul></div>'
+    + '<div class="bar2" style="margin-top:20px">' + (e.tabs.includes('cards') ? '<a class="btn pri" href="#' + k + '-cards">Start flashcards</a>' : '') + '<a class="btn" href="#' + k + '-' + nx + '">' + first[nx] + '</a>' + (guide ? '<a class="btn" href="' + esc(guide[2]) + '">' + (k === 'anat' ? 'Official site' : 'Official guideline') + '</a>' : '') + '</div></div></div>';
+}
+
+function rNotes() {
+  const d = D();
+  const chips = '<div class="chips">' + d.notes.map((n, i) => '<button class="chip" data-a="jump" data-v="n' + i + '">' + esc(d.topics[n[0]]) + '</button>').join('') + '</div>';
+  pane().innerHTML = '<div class="qwrap"><h2 class="s">Study notes</h2><p class="note" style="margin-top:-6px">Short summaries of what the test or skills cover. Read one topic a day, then practice it.</p>' + chips
+    + d.notes.map((n, i) => '<section class="nsec" id="n' + i + '"><h3>' + esc(d.topics[n[0]]) + sayBtn(d.topics[n[0]] + '. ' + n[1].join(' ')) + '</h3><ul class="tight">' + n[1].map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>'
+    + (view.tab === 'notes' && M[view.ev].tabs.includes('practice') && (d.qs || []).some(q => q[1] === n[0]) ? '<div class="bar2" style="margin-top:10px"><button class="btn" data-a="pstart" data-v="t' + n[0] + '">Quiz me on this</button></div>' : '') + '</section>').join('') + '</div>';
+}
+
+function buildDeck() { const d = D(); fc.deck = shuf(d.cards.map((c, i) => i).filter(i => (fc.topic === 'all' || d.cards[i][2] === +fc.topic) && (!fc.learn || !(S.m[fc.e] || {})[i]))); fc.i = 0; fc.flip = false; }
+function rCards() {
+  const d = D(), k = view.ev;
+  if (!fc || fc.e !== k) { fc = {e: k, topic: 'all', learn: false}; buildDeck(); }
+  const m = Object.keys(S.m[k] || {}).length;
+  const tc = d.topics.map((t, i) => d.cards.filter(c => c[2] === i).length);
+  const chips = '<div class="chips"><button class="chip ' + (fc.topic === 'all' ? 'on' : '') + '" data-a="ctopic" data-v="all">All (' + d.cards.length + ')</button>' + d.topics.map((t, i) => tc[i] ? '<button class="chip ' + (fc.topic === String(i) ? 'on' : '') + '" data-a="ctopic" data-v="' + i + '">' + esc(t) + '</button>' : '').join('') + '</div>';
+  let body;
+  if (!fc.deck.length) body = '<div class="panel" style="text-align:center"><h3>Nothing left in this pile</h3><p>Every card here is marked "Got it". Turn off "Still learning only" or pick another topic.</p></div>';
+  else if (fc.i >= fc.deck.length) { const left = fc.deck.filter(i => !(S.m[k] || {})[i]).length; body = '<div class="panel" style="text-align:center"><h3>Round done</h3><p>' + (fc.deck.length - left) + ' of ' + fc.deck.length + ' marked "Got it". ' + (left ? left + ' still to learn.' : 'Nice work.') + '</p><div class="bar2" style="justify-content:center">' + (left ? '<button class="btn pri" data-a="again" data-v="learn">Study the ones I missed</button>' : '') + '<button class="btn" data-a="again" data-v="all">Go through all again</button></div></div>'; }
+  else { const c = d.cards[fc.deck[fc.i]]; body = '<button class="card ' + (fc.flip ? 'flip' : '') + '" data-a="flip" aria-live="polite">' + (fc.flip ? '<span><span class="d">' + esc(c[1]) + '</span><span class="h">Tap to see the front</span></span>' : '<span><span class="t">' + esc(c[0]) + '</span><span class="h">Say it out loud, then tap to flip</span></span>') + '</button><div class="cnt"><span>Card ' + (fc.i + 1) + ' of ' + fc.deck.length + '</span><span>' + esc(d.topics[c[2]]) + '</span></div><div class="bar2"><button class="btn big" data-a="mark" data-v="0">Still learning</button><button class="btn big pri" data-a="mark" data-v="1">Got it</button></div>' + (canSpeak ? '<div class="bar2" style="margin-top:10px;justify-content:center">' + sayBtn(fc.flip ? c[1] : c[0]) + '</div>' : ''); }
+  pane().innerHTML = '<div class="fc">' + chips + body + '<div class="bar2" style="margin-top:18px;justify-content:space-between"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="onlyL" ' + (fc.learn ? 'checked' : '') + ' style="width:20px;height:20px;accent-color:var(--ev)"> Still learning only</label><span class="note">' + m + ' of ' + d.cards.length + ' mastered</span></div><div class="bar2" style="margin-top:6px"><button class="btn" data-a="cshuf">Shuffle</button><button class="btn" data-a="creset">Reset progress</button></div></div>';
+}
+
+function optsFor(q) { return shuf(q[3].map((o, i) => i)); }
+function rPractice() {
+  const d = D(), k = view.ev;
+  if (!pq || pq.e !== k) {
+    const bp = S.p[k] || {};
+    const tc = d.topics.map((t, i) => d.qs.filter(q => q[1] === i).length);
+    pane().innerHTML = '<div class="qwrap"><h2 class="s">Pick a topic</h2><p class="note" style="margin-top:-6px">10 questions at a time. You\'ll see the answer and the reason right after each one.</p><div class="topics"><button class="topic all" data-a="pstart" data-v="all"><div><b>Mixed: all topics</b><span>' + d.qs.length + ' questions</span></div><span class="best">' + (bp.all != null ? 'Best ' + bp.all + '%' : 'Start') + '</span></button>'
+      + d.topics.map((t, i) => tc[i] ? '<button class="topic" data-a="pstart" data-v="t' + i + '"><div><b>' + esc(t) + '</b><span>' + tc[i] + ' questions</span></div><span class="best">' + (bp['t' + i] != null ? 'Best ' + bp['t' + i] + '%' : '') + '</span></button>' : '').join('') + '</div></div>';
+    return;
+  }
+  const n = pq.list.length;
+  if (pq.i >= n) {
+    const pct = Math.round(pq.score / n * 100);
+    pane().innerHTML = '<div class="qwrap"><div class="big">' + pct + '%</div><p style="font-size:1.15rem;margin:6px 0 18px">' + pq.score + ' of ' + n + ' correct. ' + (pct >= 80 ? 'Strong. Try another topic.' : pct >= 60 ? 'Getting there. Review the misses below.' : 'Read the notes and flashcards for this topic, then try again.') + '</p><div class="bar2"><button class="btn pri" data-a="pstart" data-v="' + pq.key + '">New set, same topic</button><button class="btn" data-a="pquit">Pick another topic</button></div>'
+      + (pq.missed.length ? '<h3 style="margin-top:28px">Review what you missed</h3>' + pq.missed.map(x => { const q = d.qs[x.qi]; return '<div class="rev"><p><b>' + esc(q[2]) + '</b></p><p>Your answer: <span style="color:var(--no)">' + esc(q[3][x.p]) + '</span></p><p>Correct: <b style="color:var(--ok)">' + esc(q[3][0]) + '</b></p><p class="note">' + esc(q[4]) + '</p></div>'; }).join('') : '') + '</div>';
+    return;
+  }
+  const it = pq.list[pq.i], q = d.qs[it.qi], done = pq.picked !== null;
+  pane().innerHTML = '<div class="qwrap"><div class="prog"><i style="width:' + (pq.i / n * 100) + '%"></i></div><div class="cnt" style="margin-top:0"><span>Question ' + (pq.i + 1) + ' of ' + n + '</span><span>' + esc(d.topics[q[1]]) + '</span></div><p class="q">' + esc(q[2]) + '</p>'
+    + it.o.map((oi, j) => { let c = ''; if (done) { if (oi === 0) c = 'ok'; else if (j === pq.picked) c = 'no'; } return '<button class="opt ' + c + '" data-a="pick" data-v="' + j + '" ' + (done ? 'disabled' : '') + '><span class="L">' + LET[j] + '</span><span>' + esc(q[3][oi]) + '</span></button>'; }).join('')
+    + (done ? '<div class="why"><b class="' + (it.o[pq.picked] === 0 ? 'ok' : 'no') + '">' + (it.o[pq.picked] === 0 ? 'Correct.' : 'Not quite.') + '</b> ' + esc(q[4]) + '</div><div class="bar2"><button class="btn pri big" data-a="pnext">' + (pq.i + 1 < n ? 'Next question' : 'See my score') + '</button></div>' : '')
+    + '<div class="bar2" style="margin-top:14px"><button class="btn" data-a="pquit">Quit set</button>' + sayBtn(q[2] + ' ' + it.o.map((oi, j) => LET[j] + '. ' + q[3][oi]).join('. ')) + '<span class="note">Score so far: ' + pq.score + '</span></div></div>';
+}
+
+function pickWeighted(d, n) {
+  const pool = d.qs.map((q, i) => i);
+  if (!d.areas.length) return shuf(pool).slice(0, n);
+  const by = d.areas.map((a, ai) => shuf(pool.filter(i => d.qs[i][0] === ai)));
+  let out = [];
+  d.areas.forEach((a, ai) => { out = out.concat(by[ai].splice(0, Math.round(n * a[1] / 100))); });
+  const rest = shuf([].concat(...by));
+  while (out.length < n && rest.length) out.push(rest.pop());
+  return shuf(out.slice(0, n));
+}
+function rMock() {
+  const d = D(), k = view.ev, m = mk[k];
+  if (!m) {
+    const n = Math.min(50, d.qs.length), h = S.k[k] || [];
+    pane().innerHTML = '<div class="qwrap"><h2 class="s">Timed mock test</h2><div class="panel"><p style="margin-top:0"><b>' + n + ' questions · ' + Math.round(n * 72 / 60) + ' minutes,</b> the same as the real test. Questions are drawn from each topic in proportion to the official test plan.</p><ul class="tight"><li>No feedback until you submit, just like competition day.</li><li>Flag questions you want to come back to.</li><li>The real test has no time warnings, so watch the clock yourself.</li></ul><div class="bar2" style="margin-top:16px"><button class="btn pri big" data-a="mstart">Start the mock test</button></div></div>'
+      + (h.length ? '<h3 style="margin-top:28px">Your past scores</h3><div class="rows">' + h.slice().reverse().map((p, i) => '<div class="row"><span>' + (i ? 'Attempt ' + (h.length - i) : 'Most recent') + '</span><span class="v">' + p + '%</span><div class="bar"><i style="width:' + p + '%"></i></div></div>').join('') + '</div>' : '') + '</div>';
+    return;
+  }
+  if (m.done) {
+    const r = m.res, show = m.qs.map((x, i) => i).filter(i => m.all || m.ans[i] === null || m.qs[i].o[m.ans[i]] !== 0);
+    pane().innerHTML = '<div class="qwrap"><div class="big">' + r.pct + '%</div><p style="font-size:1.15rem;margin:6px 0 4px">' + r.c + ' of ' + m.qs.length + ' correct in ' + mmss(r.used) + '</p><p class="note">Saved to your past scores.</p><h3 style="margin-top:24px">By test-plan area: study the shortest bars first</h3><div class="rows">'
+      + d.areas.map((a, i) => { const t = r.area[i]; if (!t[1]) return ''; const p = Math.round(t[0] / t[1] * 100); return '<div class="row"><span>' + esc(a[0]) + '</span><span class="v">' + t[0] + '/' + t[1] + ' · ' + p + '%</span><div class="bar"><i style="width:' + p + '%"></i></div></div>'; }).join('')
+      + '</div><div class="bar2" style="margin-top:20px"><button class="btn pri" data-a="mnew">Take another mock test</button><button class="btn" data-a="mall">' + (m.all ? 'Show only missed' : 'Show all questions') + '</button></div><h3 style="margin-top:26px">' + (m.all ? 'All questions' : 'Questions you missed') + ' (' + show.length + ')</h3>'
+      + show.map(i => { const x = m.qs[i], q = d.qs[x.qi], a = m.ans[i], ok = a !== null && x.o[a] === 0; return '<div class="rev"><span class="tag">' + (i + 1) + ' · ' + esc(d.topics[q[1]]) + '</span><p><b>' + esc(q[2]) + '</b></p><p>Your answer: <span style="color:' + (ok ? 'var(--ok)' : 'var(--no)') + '">' + (a === null ? '(blank)' : esc(q[3][x.o[a]])) + '</span></p>' + (ok ? '' : '<p>Correct: <b style="color:var(--ok)">' + esc(q[3][0]) + '</b></p>') + '<p class="note">' + esc(q[4]) + '</p></div>'; }).join('') + '</div>';
+    return;
+  }
+  const i = m.i, x = m.qs[i], q = d.qs[x.qi], left = (m.end - Date.now()) / 1000, un = m.ans.filter(a => a === null).length;
+  pane().innerHTML = '<div class="qwrap"><div class="clock ' + (left < 300 ? 'low' : '') + '" id="clk"><span>Question ' + (i + 1) + ' of ' + m.qs.length + '</span><b id="clkt">' + mmss(left) + '</b></div><p class="q">' + esc(q[2]) + '</p>'
+    + x.o.map((oi, j) => '<button class="opt ' + (m.ans[i] === j ? 'sel' : '') + '" data-a="mpick" data-v="' + j + '"><span class="L">' + LET[j] + '</span><span>' + esc(q[3][oi]) + '</span></button>').join('')
+    + '<div class="bar2" style="justify-content:space-between"><button class="btn" data-a="mstep" data-v="-1" ' + (i ? '' : 'disabled') + '>← Back</button><button class="btn" data-a="mflag" style="' + (m.flag[i] ? 'border-color:var(--flag)' : '') + '">' + (m.flag[i] ? 'Flagged' : 'Flag') + '</button><button class="btn pri" data-a="mstep" data-v="1" ' + (i < m.qs.length - 1 ? '' : 'disabled') + '>Next →</button></div>'
+    + (m.conf ? '<div class="confirm"><b>Submit now?</b><p style="margin:6px 0 12px">' + (un ? 'You have ' + un + ' unanswered question' + (un > 1 ? 's' : '') + '. Blanks count as wrong.' : 'All questions answered.') + '</p><div class="bar2"><button class="btn pri" data-a="myes">Submit</button><button class="btn" data-a="mno">Keep working</button></div></div>' : '')
+    + '<div class="navg">' + m.qs.map((_, j) => '<button data-a="mgo" data-v="' + j + '" class="' + (m.ans[j] !== null ? 'a ' : '') + (m.flag[j] ? 'f ' : '') + (j === i ? 'c' : '') + '" aria-label="Question ' + (j + 1) + '">' + (j + 1) + '</button>').join('') + '</div>'
+    + '<div class="bar2" style="margin-top:18px;justify-content:space-between"><span class="note">' + (m.qs.length - un) + ' answered · ' + m.flag.filter(Boolean).length + ' flagged</span><button class="btn" data-a="msub">Submit test</button></div></div>';
+}
+function finishMock(k) {
+  const m = mk[k], d = DATA[k]; if (!m || m.done) return;
+  let c = 0; const area = d.areas.map(() => [0, 0]);
+  m.qs.forEach((x, i) => { const q = d.qs[x.qi]; area[q[0]][1]++; if (m.ans[i] !== null && x.o[m.ans[i]] === 0) { c++; area[q[0]][0]++; } });
+  const pct = Math.round(c / m.qs.length * 100);
+  m.res = {c, pct, area, used: Math.min((Date.now() - m.start) / 1000, m.qs.length * 72)}; m.done = true; m.all = false;
+  S.k[k] = (S.k[k] || []).concat(pct).slice(-8); save();
+}
+
+const SPR = [['Preliminary', 25, 300], ['Top 8 / Top 4', 30, 360], ['Finals', 35, 420]];
+function rSpeed() {
+  const d = D(), k = view.ev;
+  if (!sp) {
+    const h = S.sp[k] || [];
+    pane().innerHTML = '<div class="qwrap"><h2 class="s">Speed round</h2><div class="panel"><p style="margin-top:0">Real tournament scoring: <b>+10</b> for a right answer, <b>−1</b> for a wrong one, <b>0</b> to skip. Skipped questions come back at the end. On the real table you’ll also have to find each structure, so practice in 3D too (see Videos).</p><div class="bar2" style="margin-top:14px">' + SPR.map((r, i) => '<button class="btn ' + (i ? '' : 'pri') + '" data-a="spstart" data-v="' + i + '">' + r[0] + ': ' + r[1] + ' in ' + (r[2] / 60) + ' min</button>').join('') + '</div></div>'
+      + (h.length ? '<h3 style="margin-top:24px">Your recent round scores</h3><p>' + h.slice().reverse().map(s => s + ' pts').join(' · ') + '</p>' : '') + '</div>';
+    return;
+  }
+  if (sp.done) {
+    const tot = sp.n * 10;
+    pane().innerHTML = '<div class="qwrap"><div class="big">' + sp.pts + '</div><p style="font-size:1.15rem;margin:6px 0 4px">points out of ' + tot + ' possible · ' + sp.right + ' right, ' + sp.wrong.length + ' wrong, ' + sp.q.length + ' not answered</p><p class="note">Saved. Real tournament rounds are timed the same way.</p><div class="bar2" style="margin-top:16px"><button class="btn pri" data-a="spstart" data-v="' + sp.preset + '">Go again</button><button class="btn" data-a="spquit">Change round length</button></div>'
+      + (sp.wrong.length ? '<h3 style="margin-top:24px">Review the misses</h3>' + sp.wrong.map(x => { const q = d.qs[x.qi]; return '<div class="rev"><p><b>' + esc(q[2]) + '</b></p><p>You said: <span style="color:var(--no)">' + esc(q[3][x.p]) + '</span></p><p>Answer: <b style="color:var(--ok)">' + esc(q[3][0]) + '</b></p></div>'; }).join('') : '') + '</div>';
+    return;
+  }
+  const x = sp.q[0], q = d.qs[x.qi], left = (sp.end - Date.now()) / 1000;
+  pane().innerHTML = '<div class="qwrap"><div class="clock ' + (left < 60 ? 'low' : '') + '" id="clk"><span>' + sp.pts + ' pts · ' + sp.q.length + ' left</span><b id="clkt">' + mmss(left) + '</b></div><p class="q">' + esc(q[2]) + '</p>'
+    + x.o.map((oi, j) => '<button class="opt" data-a="sppick" data-v="' + j + '"><span class="L">' + LET[j] + '</span><span>' + esc(q[3][oi]) + '</span></button>').join('')
+    + '<div class="bar2"><button class="btn big" data-a="spskip">Skip (0 points)</button></div>' + (sp.flash ? '<p class="note" style="margin-top:10px">' + esc(sp.flash) + '</p>' : '') + '</div>';
+}
+function endSpeed() { if (!sp || sp.done) return; sp.done = true; const k = view.ev; S.sp[k] = (S.sp[k] || []).concat(sp.pts).slice(-8); save(); }
+
+function stopTimer() { if (tm) tm.run = false; }
+function timerHTML(id, sec, label) {
+  const t = tm && tm.id === id ? tm : null, left = t ? t.left : sec;
+  return '<div class="timer ' + (left <= 0 ? 'done' : left <= 60 ? 'low' : '') + '" id="tmr"><b id="tmv">' + mmss(left) + '</b><span class="tl">' + esc(label) + '</span><div class="tb"><button class="btn ' + (t && t.run ? '' : 'pri') + '" data-a="tgo" data-v="' + id + '|' + sec + '">' + (t && t.run ? 'Pause' : left < sec && left > 0 ? 'Resume' : 'Start timer') + '</button><button class="btn" data-a="treset" data-v="' + id + '|' + sec + '">Reset</button></div></div>';
+}
+function tickTimer() {
+  if (!tm || !tm.run) return;
+  const now = Date.now(); tm.left -= (now - tm.last) / 1000; tm.last = now;
+  if (tm.warn && tm.left <= 60 && !tm.warned) { tm.warned = true; if (tm.say) speak('One minute left'); }
+  if (tm.left <= 0) { tm.left = 0; tm.run = false; if (tm.say) speak('Time'); const el = document.getElementById('tmr'); if (el) { el.outerHTML = timerHTML(tm.id, tm.total, tm.label); } return; }
+  const v = document.getElementById('tmv'), el = document.getElementById('tmr');
+  if (v) v.textContent = mmss(tm.left);
+  if (el) el.classList.toggle('low', tm.left <= 60);
+}
+function rubricHTML(key, rb) {
+  const sel = rub[key] || [], tot = rb.i.reduce((a, it, i) => a + (sel[i] != null ? it[1][sel[i]] : 0), 0), max = rb.i.reduce((a, it) => a + it[1][0], 0), done = rb.i.every((it, i) => sel[i] != null);
+  const names = ['Excellent', 'Good', 'Average', 'Fair', 'Poor'];
+  return '<h3 style="margin-top:26px">' + esc(rb.t) + ': score yourself</h3><p class="note" style="margin-top:-2px">Tap the level you earned on each line, or have a partner judge you.</p><div class="rub">' + rb.i.map((it, i) => '<div class="ri"><b>' + esc(it[0]) + '</b><div class="lv">' + it[1].map((v, j) => '<button class="' + (sel[i] === j ? 'on' : '') + '" data-a="rub" data-v="' + key + '|' + i + '|' + j + '" title="' + (it[1].length === 2 ? (j ? 'Not met' : 'Met') : it[1].length === 3 ? ['Excellent', 'Average', 'Poor'][j] : names[j]) + '">' + v + '</button>').join('') + '</div></div>').join('') + '</div><div class="score"><span>' + (done ? 'Your score' : 'Running total') + '</span><span>' + tot + ' / ' + max + (done ? ' · ' + Math.round(tot / max * 100) + '%' : '') + '</span></div>';
+}
+function field(key, label, rows) { return '<label class="fld"><span>' + esc(label) + '</span><textarea data-save="' + esc(key) + '" rows="' + (rows || 3) + '">' + esc(S.tx[key] || '') + '</textarea></label>'; }
+
+function rSkills() {
+  const d = D(), k = view.ev;
+  if (skv && skv.e === k && skv.i != null) return rSkill();
+  if (drill && drill.e === k) return rDrill();
+  const best = S.sk[k] || {};
+  const x = d.extra || {};
+  let tools = '';
+  if (x.landmarks) tools = '<h3>Round Two drills</h3><div class="sk" style="margin-bottom:24px"><button class="topic" data-a="dl" data-v="lm"><div><b>Landmark drill</b><span>21 landmarks, 15 seconds each, like Skill I</span></div><span class="best">Go</span></button><button class="topic" data-a="dl" data-v="rom"><div><b>Range of motion drill</b><span>Type the maximum degrees from the HOSA chart</span></div><span class="best">Go</span></button></div>';
+  let kit = '';
+  if (x.kit) kit = '<details style="margin-top:22px"><summary>Your first aid kit checklist</summary><div style="margin-top:8px">' + x.kit.map((t, i) => { const ck = 'kit' + i; return '<label class="chk ' + (S.ck[k + ck] ? 'done' : '') + '"><input type="checkbox" data-chk="' + k + ck + '" ' + (S.ck[k + ck] ? 'checked' : '') + '><span>' + esc(t) + '</span><span></span></label>'; }).join('') + '</div></details>';
+  pane().innerHTML = '<div class="qwrap"><h2 class="s">Skills practice</h2><p class="note" style="margin-top:-6px">Each checklist is a plain-language version of the official rating sheet. Have a partner read your scenario, start the timer and tick each step as you do it, out loud.</p>' + tools
+    + '<div class="sk">' + d.skills.map((s, i) => '<button class="topic" data-a="skopen" data-v="' + i + '"><div><b>' + esc(s.n) + '</b><span>' + s.t + ' min · ' + (s.p ? s.p + ' points' : esc(s.pn || '')) + '</span></div><span class="best">' + (best[i] != null ? 'Best ' + best[i] + '%' : '') + '</span></button>').join('') + '</div>' + kit + '</div>';
+}
+function rSkill() {
+  const d = D(), k = view.ev, s = d.skills[skv.i], ck = skv.ck;
+  const hasPts = s.s.every(x => typeof x[1] === 'number');
+  const got = hasPts ? s.s.reduce((a, x, i) => a + (ck[i] ? x[1] : 0), 0) : ck.filter(Boolean).length;
+  const max = hasPts ? s.p : s.s.length;
+  const pct = Math.round(got / max * 100);
+  pane().innerHTML = '<div class="qwrap"><button class="btn" data-a="skback">← All skills</button><h2 class="s" style="margin-top:16px">' + esc(s.n) + '</h2><p style="margin-top:-6px">' + s.t + ' minutes · ' + (s.p ? s.p + ' points · 70% mastery = ' + (Math.round(s.p * 7) / 10) + ' points' : esc(s.pn || '')) + '</p>'
+    + timerHTML('sk' + k + skv.i, s.t * 60, 'Time limit for this skill') + (s.tip ? '<div class="why"><b>Tip:</b> ' + esc(s.tip) + '</div>' : '')
+    + '<div>' + s.s.map((x, i) => '<label class="chk ' + (ck[i] ? 'done' : '') + '"><input type="checkbox" data-step="' + i + '" ' + (ck[i] ? 'checked' : '') + '><span>' + esc(x[0]) + '</span><span class="p ' + (x[1] >= 4 ? 'hi' : '') + '">' + (typeof x[1] === 'number' ? x[1] + ' pt' + (x[1] > 1 ? 's' : '') : '') + '</span></label>').join('') + '</div>'
+    + '<div class="score"><span>' + (hasPts ? got + ' / ' + max + ' points' : got + ' of ' + max + ' steps') + ' · ' + pct + '%</span><span style="color:' + (pct >= 70 ? 'var(--ok)' : 'var(--mut)') + '">' + (pct >= 70 ? 'Above 70%' : 'Goal: 70%') + '</span></div>'
+    + '<div class="bar2" style="margin-top:14px"><button class="btn pri" data-a="sksave">Save this run</button><button class="btn" data-a="skclear">Clear checks</button></div></div>';
+}
+function rDrill() {
+  const d = D(), x = d.extra;
+  if (drill.t === 'lm') {
+    if (drill.i >= drill.list.length) { const g = drill.res.filter(Boolean).length; pane().innerHTML = '<div class="qwrap"><div class="big">' + g + '/' + drill.list.length + '</div><p style="font-size:1.15rem">landmarks found in time = ' + (g * 2) + ' of 42 points.</p><div class="bar2"><button class="btn pri" data-a="dl" data-v="lm">New drill</button><button class="btn" data-a="dlquit">Back to skills</button></div>' + (drill.res.some(r => !r) ? '<h3 style="margin-top:22px">Practice these</h3><ul class="tight">' + drill.list.filter((l, i) => !drill.res[i]).map(l => '<li>' + esc(l[1]) + ' <span class="note">(' + esc(l[0]) + ')</span></li>').join('') + '</ul>' : '') + '</div>'; return; }
+    const it = drill.list[drill.i], left = Math.max(0, 15 - (Date.now() - drill.t0) / 1000);
+    pane().innerHTML = '<div class="qwrap"><div class="drill"><div class="r">' + (drill.i + 1) + ' of ' + drill.list.length + ' · ' + esc(it[0]) + '</div><div class="w">' + esc(it[1]) + '</div><div class="tbar"><i id="lmbar" style="width:' + (left / 15 * 100) + '%"></i></div><p class="note" id="lmleft">' + Math.ceil(left) + ' seconds: find it on your partner and place a sticker</p><div class="bar2" style="justify-content:center"><button class="btn big pri" data-a="lmres" data-v="1">Found it</button><button class="btn big" data-a="lmres" data-v="0">Missed it</button></div></div><div class="bar2" style="margin-top:14px"><button class="btn" data-a="dlquit">Stop drill</button>' + sayBtn(it[1]) + '</div></div>';
+    return;
+  }
+  if (drill.i >= drill.list.length) { const g = drill.res.filter(Boolean).length; pane().innerHTML = '<div class="qwrap"><div class="big">' + g + '/' + drill.list.length + '</div><p style="font-size:1.15rem">ranges of motion correct.</p><div class="bar2"><button class="btn pri" data-a="dl" data-v="rom">New drill</button><button class="btn" data-a="dlquit">Back to skills</button></div><h3 style="margin-top:22px">The full chart</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">' + x.rom.map(r => '<tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)">' + esc(r[0]) + '</td><td style="padding:6px 4px;border-bottom:1px solid var(--line)">' + esc(r[1]) + '</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap">' + r[2] + '°</td></tr>').join('') + '</table></div></div>'; return; }
+  const it = drill.list[drill.i], a = drill.ans;
+  pane().innerHTML = '<div class="qwrap"><div class="drill"><div class="r">' + (drill.i + 1) + ' of ' + drill.list.length + '</div><div class="w">' + esc(it[0]) + ': ' + esc(it[1]) + '</div><p>Maximum range of motion in degrees?</p><div class="bar2" style="justify-content:center"><input type="number" id="romin" inputmode="numeric" min="0" max="200" ' + (a != null ? 'disabled value="' + esc(a) + '"' : '') + '><button class="btn pri" data-a="romchk" ' + (a != null ? 'disabled' : '') + '>Check</button></div>'
+    + (a != null ? '<div class="why" style="margin-top:14px"><b class="' + (+a === it[2] ? 'ok' : 'no') + '">' + (+a === it[2] ? 'Correct.' : 'Not quite.') + '</b> ' + esc(it[0]) + ' ' + esc(it[1].toLowerCase()) + ' = ' + it[2] + '°. Spell it: ' + esc(it[1]) + '.</div><button class="btn pri big" data-a="romnext">Next</button>' : '') + '</div><div class="bar2" style="margin-top:14px"><button class="btn" data-a="dlquit">Stop drill</button></div></div>';
+  const inp = document.getElementById('romin'); if (inp && a == null) inp.focus();
+}
+
+function rCase() {
+  const d = D(), x = d.extra;
+  if (!cs) {
+    pane().innerHTML = '<div class="qwrap"><h2 class="s">Case practice</h2><p class="note" style="margin-top:-6px">Round Two gives your team 40 minutes to analyze a case and write a conclusion. Practice with these cases: read, decide, write, then compare with the model answer.</p><div class="sk">' + x.cases.map((c, i) => '<button class="topic" data-a="csopen" data-v="' + i + '"><div><b>' + esc(c.t) + '</b><span>Write the five-part conclusion</span></div><span class="best">Open</span></button>').join('') + '</div>'
+      + '<div class="panel" style="margin-top:22px"><h3>The conclusion template</h3><ul class="tight">' + x.template.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul><p class="note" style="margin-bottom:0">Manner must be one of: natural, accident, suicide, homicide, undetermined.</p></div></div>';
+    return;
+  }
+  const c = x.cases[cs.i];
+  pane().innerHTML = '<div class="qwrap"><button class="btn" data-a="csback">← All cases</button><h2 class="s" style="margin-top:16px">' + esc(c.t) + '</h2><div class="panel"><p style="margin:0">' + esc(c.tx) + '</p></div>' + timerHTML('fs' + cs.i, 2400, '40 minutes to analyze and write') + x.template.map((t, i) => field('fs-' + cs.i + '-' + i, t, i === 4 ? 6 : 2)).join('')
+    + '<details><summary>Show the model answer</summary><div style="margin-top:8px">' + c.a.map(a => '<p><b>' + esc(a[0]) + ':</b> ' + esc(a[1]) + '</p>').join('') + '</div></details>' + rubricHTML('fs' + cs.i, x.rubric) + '</div>';
+}
+
+function rRound2() {
+  const d = D(), x = d.extra;
+  const prob = r2 != null ? x.problems[r2] : null;
+  pane().innerHTML = '<div class="qwrap"><h2 class="s">Round Two practice</h2><p class="note" style="margin-top:-6px">Real Round Two: a secret problem, 15 minutes to prepare with two flip chart sheets, then up to 10 minutes to present. Everyone must speak.</p><div class="bar2"><button class="btn pri" data-a="r2new">' + (prob ? 'Give me a different problem' : 'Give me a practice problem') + '</button></div>'
+    + (prob ? '<div class="panel" style="margin-top:16px"><h3>' + esc(prob.t) + '</h3><p>' + esc(prob.p) + '</p><b>Information you were given:</b><ul class="tight">' + prob.d.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>' + timerHTML('cpsprep', 900, '15-minute prep (warnings at 5 and 1 minutes in the real event)') + '<h3 style="margin-top:20px">Your plan</h3>' + x.planner.map((t, i) => field('cps-' + r2 + '-' + i, t, 2)).join('') + timerHTML('cpstalk', 600, '10-minute presentation') + rubricHTML('cps' + r2, x.rubric) : '<div class="panel" style="margin-top:16px"><h3>A strong 10-minute talk</h3><ul class="tight"><li>The problem and why it matters (1 min)</li><li>Your SMART objective (1 min)</li><li>Options you considered and why you chose one (1½ min)</li><li>Your solution (3 min)</li><li>Budget (1½ min)</li><li>Timeline and how you’ll measure success (1½ min)</li><li>Strong close (½ min)</li></ul></div>') + '</div>';
+}
+
+function rVideos() {
+  const d = D();
+  pane().innerHTML = '<div class="qwrap"><h2 class="s">Videos and resources</h2><p class="note" style="margin-top:-6px">Hand-picked for this event. Official sources are tagged. If YouTube is blocked at school, try at home or on PBS LearningMedia.</p><div class="res">'
+    + d.res.map(r => '<a href="' + esc(r[2]) + '" target="_blank" rel="noopener"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span><em>' + esc(r[3]) + '</em></a>').join('') + '</div></div>';
+}
+
+const act = {
+  retry() { load(view.ev); },
+  size() { S.big = !S.big; document.documentElement.classList.toggle('lg', S.big); save(); render(); },
+  say(v) { speak(v); },
+  jump(v) { const el = document.getElementById(v); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); },
+  flip() { fc.flip = !fc.flip; rCards(); },
+  mark(v) { const k = fc.e, i = fc.deck[fc.i]; S.m[k] = S.m[k] || {}; if (v === '1') S.m[k][i] = 1; else delete S.m[k][i]; save(); fc.i++; fc.flip = false; rCards(); },
+  ctopic(v) { fc.topic = v; buildDeck(); rCards(); },
+  cshuf() { buildDeck(); rCards(); },
+  again(v) { fc.learn = v === 'learn'; buildDeck(); rCards(); },
+  creset() { S.m[fc.e] = {}; save(); buildDeck(); rCards(); },
+  pstart(v) { const k = view.ev, d = D(); const pool = d.qs.map((q, i) => i).filter(i => v === 'all' || d.qs[i][1] === +v.slice(1)); pq = {e: k, key: v, list: shuf(pool).slice(0, 10).map(qi => ({qi, o: optsFor(d.qs[qi])})), i: 0, picked: null, score: 0, missed: []}; if (view.tab !== 'practice') { location.hash = k + '-practice'; return; } rPractice(); window.scrollTo(0, 0); },
+  pick(v) { if (pq.picked !== null) return; pq.picked = +v; const it = pq.list[pq.i]; if (it.o[+v] === 0) pq.score++; else pq.missed.push({qi: it.qi, p: it.o[+v]}); rPractice(); },
+  pnext() { pq.i++; pq.picked = null; if (pq.i >= pq.list.length) { const k = pq.e, p = Math.round(pq.score / pq.list.length * 100); S.p[k] = S.p[k] || {}; S.p[k][pq.key] = Math.max(S.p[k][pq.key] || 0, p); save(); } rPractice(); window.scrollTo(0, 0); },
+  pquit() { pq = null; rPractice(); },
+  mstart() { const k = view.ev, d = D(), n = Math.min(50, d.qs.length); mk[k] = {qs: pickWeighted(d, n).map(qi => ({qi, o: optsFor(d.qs[qi])})), ans: Array(n).fill(null), flag: Array(n).fill(false), i: 0, start: Date.now(), end: Date.now() + n * 72000, done: false, conf: false}; rMock(); },
+  mpick(v) { const m = mk[view.ev]; m.ans[m.i] = +v; rMock(); },
+  mstep(v) { const m = mk[view.ev]; m.i = Math.max(0, Math.min(m.qs.length - 1, m.i + +v)); m.conf = false; rMock(); },
+  mgo(v) { const m = mk[view.ev]; m.i = +v; m.conf = false; rMock(); },
+  mflag() { const m = mk[view.ev]; m.flag[m.i] = !m.flag[m.i]; rMock(); },
+  msub() { mk[view.ev].conf = true; rMock(); },
+  mno() { mk[view.ev].conf = false; rMock(); },
+  myes() { finishMock(view.ev); rMock(); window.scrollTo(0, 0); },
+  mall() { mk[view.ev].all = !mk[view.ev].all; rMock(); },
+  mnew() { delete mk[view.ev]; rMock(); },
+  spstart(v) { const d = D(), r = SPR[+v]; sp = {preset: +v, n: r[1], q: shuf(d.qs.map((q, i) => i)).slice(0, r[1]).map(qi => ({qi, o: optsFor(d.qs[qi])})), end: Date.now() + r[2] * 1000, pts: 0, right: 0, wrong: [], done: false}; rSpeed(); },
+  sppick(v) { const x = sp.q.shift(); if (x.o[+v] === 0) { sp.pts += 10; sp.right++; sp.flash = '+10'; } else { sp.pts -= 1; sp.wrong.push({qi: x.qi, p: x.o[+v]}); sp.flash = '−1: it was ' + D().qs[x.qi][3][0]; } if (!sp.q.length) endSpeed(); rSpeed(); },
+  spskip() { sp.q.push(sp.q.shift()); sp.flash = 'Skipped. It will come back.'; rSpeed(); },
+  spquit() { sp = null; rSpeed(); },
+  skopen(v) { const d = D(); skv = {e: view.ev, i: +v, ck: Array(d.skills[+v].s.length).fill(false)}; rSkill(); window.scrollTo(0, 0); },
+  skback() { skv = null; stopTimer(); rSkills(); },
+  skclear() { skv.ck = skv.ck.map(() => false); rSkill(); },
+  sksave() { const d = D(), s = d.skills[skv.i], hasPts = s.s.every(x => typeof x[1] === 'number'); const got = hasPts ? s.s.reduce((a, x, i) => a + (skv.ck[i] ? x[1] : 0), 0) : skv.ck.filter(Boolean).length; const pct = Math.round(got / (hasPts ? s.p : s.s.length) * 100); S.sk[view.ev] = S.sk[view.ev] || {}; S.sk[view.ev][skv.i] = Math.max(S.sk[view.ev][skv.i] || 0, pct); save(); skv.ck = skv.ck.map(() => false); stopTimer(); tm = null; rSkill(); },
+  dl(v) { const x = D().extra; if (v === 'lm') { let list = []; x.landmarks.forEach(r => { shuf(r[1]).slice(0, 3).forEach(n => list.push([r[0], n])); }); drill = {e: view.ev, t: 'lm', list, i: 0, res: [], t0: Date.now()}; } else { drill = {e: view.ev, t: 'rom', list: shuf(x.rom).slice(0, 10), i: 0, res: [], ans: null}; } rDrill(); window.scrollTo(0, 0); },
+  dlquit() { drill = null; rSkills(); },
+  lmres(v) { drill.res[drill.i] = v === '1'; drill.i++; drill.t0 = Date.now(); rDrill(); },
+  romchk() { const inp = document.getElementById('romin'); if (!inp || inp.value === '') return; drill.ans = inp.value; drill.res[drill.i] = +inp.value === drill.list[drill.i][2]; rDrill(); },
+  romnext() { drill.i++; drill.ans = null; rDrill(); },
+  csopen(v) { cs = {i: +v}; rCase(); window.scrollTo(0, 0); },
+  csback() { cs = null; stopTimer(); rCase(); },
+  r2new() { const n = D().extra.problems.length; let r; do { r = Math.floor(Math.random() * n); } while (n > 1 && r === r2); r2 = r; stopTimer(); tm = null; rRound2(); },
+  tgo(v) { const [id, sec] = v.split('|'); if (tm && tm.id === id) { if (tm.run) { tm.run = false; } else { if (tm.left <= 0) tm.left = +sec; tm.run = true; tm.last = Date.now(); } } else { tm = {id, total: +sec, left: +sec, run: true, last: Date.now(), warn: true, say: false, label: ''}; } const el = document.getElementById('tmr'); if (el) { const lab = el.querySelector('.tl'); tm.label = lab ? lab.textContent : ''; el.outerHTML = timerHTML(id, +sec, tm.label); } },
+  treset(v) { const [id, sec] = v.split('|'); const el = document.getElementById('tmr'); const lab = el ? el.querySelector('.tl').textContent : ''; tm = {id, total: +sec, left: +sec, run: false, last: Date.now(), warn: true, label: lab}; if (el) el.outerHTML = timerHTML(id, +sec, lab); },
+  rub(v) { const [key, i, j] = v.split('|'); rub[key] = rub[key] || []; rub[key][+i] = rub[key][+i] === +j ? null : +j; draw(); }
+};
+
+app.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-a]');
+  if (!b || b.disabled) return;
+  if (b.tagName === 'A') return;
+  ev.preventDefault();
+  const f = act[b.dataset.a]; if (f) f(b.dataset.v);
+});
+app.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.id === 'onlyL') { fc.learn = t.checked; buildDeck(); rCards(); return; }
+  if (t.dataset.step != null) { skv.ck[+t.dataset.step] = t.checked; const y = window.scrollY; rSkill(); window.scrollTo(0, y); return; }
+  if (t.dataset.chk) { if (t.checked) S.ck[t.dataset.chk] = 1; else delete S.ck[t.dataset.chk]; save(); t.closest('.chk').classList.toggle('done', t.checked); }
+});
+app.addEventListener('input', ev => { const t = ev.target; if (t.dataset && t.dataset.save) { S.tx[t.dataset.save] = t.value; save(); } });
+app.addEventListener('keydown', ev => { if (ev.target.id === 'romin' && ev.key === 'Enter') { ev.preventDefault(); act.romchk(); } });
+
+setInterval(() => {
+  tickTimer();
+  for (const k in mk) { const m = mk[k]; if (!m.done && Date.now() >= m.end) { finishMock(k); if (view.ev === k && view.tab === 'mock') rMock(); } }
+  if (sp && !sp.done && Date.now() >= sp.end) { endSpeed(); if (view.tab === 'speed') rSpeed(); }
+  const clk = document.getElementById('clkt');
+  if (clk) { const end = view.tab === 'mock' && mk[view.ev] && !mk[view.ev].done ? mk[view.ev].end : view.tab === 'speed' && sp && !sp.done ? sp.end : 0; if (end) { const l = (end - Date.now()) / 1000; clk.textContent = mmss(l); document.getElementById('clk').classList.toggle('low', l < (view.tab === 'speed' ? 60 : 300)); } }
+  if (drill && drill.t === 'lm' && drill.i < drill.list.length && view.tab === 'skills') {
+    const l = 15 - (Date.now() - drill.t0) / 1000, b = document.getElementById('lmbar'), t = document.getElementById('lmleft');
+    if (l <= 0) { drill.res[drill.i] = false; drill.i++; drill.t0 = Date.now(); rDrill(); }
+    else { if (b) b.style.width = (l / 15 * 100) + '%'; if (t) t.textContent = Math.ceil(l) + ' seconds: find it on your partner and place a sticker'; }
+  }
+}, 250);
+
+function route() {
+  const h = location.hash.slice(1), dash = h.indexOf('-'), a = dash < 0 ? h : h.slice(0, dash), b = dash < 0 ? '' : h.slice(dash + 1);
+  if (M[a]) { const tab = M[a].tabs.includes(b) ? b : 'start'; if (view.ev !== a) { fc = null; pq = null; sp = null; skv = null; drill = null; cs = null; r2 = null; tm = null; } view = {ev: a, tab}; }
+  else view = {ev: null, tab: 'home'};
+  render();
+  if (h === 'study') { const s = document.getElementById('study'); if (s) s.scrollIntoView(); } else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

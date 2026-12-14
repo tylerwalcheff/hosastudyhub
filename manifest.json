@@ -1,0 +1,30 @@
+{
+  "name": "HOSA Study Hub",
+  "short_name": "HOSA Study",
+  "description": "Study notes, flashcards, practice quizzes, mock tests, skill checklists and videos for HOSA competitive events and the Anatomage Tournament.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#13284f",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
