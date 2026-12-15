@@ -213,7 +213,8 @@ phl: '<path d="M12 2.8c3.3 4.6 6.3 8.2 6.3 11.4a6.3 6.3 0 0 1-12.6 0c0-3.2 3-6.8
 pt: '<path d="M3 12h18M6.5 7.5v9M17.5 7.5v9M3.5 9.5v5M20.5 9.5v5"/>',
 anat: '<circle cx="12" cy="4.5" r="2.2"/><path d="M8 8.5h8l-1.2 6.2H13V21h-2v-6.3H9.2z"/>',
 lss: '<path d="M2 12h5l2.2-5 3.6 10 2.4-5H22"/>',
-pc: '<path d="M3 6v13M3 15h18v4M21 19v-4M7.5 12.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM11 10.5h6a4 4 0 0 1 4 4"/>'
+pc: '<path d="M3 6v13M3 15h18v4M21 19v-4M7.5 12.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM11 10.5h6a4 4 0 0 1 4 4"/>',
+mle: '<path d="M12 3v18M7 21h10M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>'
 };
 const SPK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const T = {start: 'Start here', notes: 'Notes', cards: 'Flashcards', practice: 'Practice', mock: 'Mock test', speed: 'Speed round', skills: 'Skills', case: 'Case practice', round2: 'Round Two', videos: 'Videos'};
@@ -226,10 +227,11 @@ phl: {name: 'Phlebotomy', c: '#b42318', kind: 'Solo · test, then skills', line:
 pt: {name: 'Physical Therapy', c: '#0e7490', kind: 'Solo · test, then skills', line: 'Round One: 50 questions · 60 minutes', plan: [14, 10, 16, 16, 14, 14, 16], n: 58, tabs: ['start', 'notes', 'cards', 'practice', 'mock', 'skills', 'videos']},
 anat: {name: 'Anatomage Tournament', c: '#5b21b6', kind: 'Team of 3–4 · run by Anatomage, not HOSA', line: '25 identifications in 5 minutes per round', plan: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10], n: 89, tabs: ['start', 'notes', 'cards', 'practice', 'speed', 'videos']},
 lss: {name: 'Life Support Skills', c: '#a16207', kind: 'Solo · CPR and first aid skills', line: 'No written test · 10 possible skills', n: 35, tabs: ['start', 'skills', 'notes', 'cards', 'practice', 'videos']},
-pc: {name: 'Personal Care', c: '#4d7c0f', kind: 'Solo · patient-care skills', line: 'No written test · 8 possible skills', n: 35, tabs: ['start', 'skills', 'notes', 'cards', 'practice', 'videos']}
+pc: {name: 'Personal Care', c: '#4d7c0f', kind: 'Solo · patient-care skills', line: 'No written test · 8 possible skills', n: 35, tabs: ['start', 'skills', 'notes', 'cards', 'practice', 'videos']},
+mle: {name: 'Medical Law & Ethics', c: '#86198f', kind: 'Solo · written test only', line: 'Written test: 50 questions · 60 minutes', plan: [5, 35, 35, 25], n: 133, tabs: ['start', 'notes', 'cards', 'practice', 'mock', 'videos']}
 };
 const GROUPS = [
-['HOSA competitive events', 'Each card shows how the event works. Most start with a 50-question, 60-minute online test.', ['ap', 'cps', 'fs', 'lss', 'pc', 'phl', 'pt', 'sm']],
+['HOSA competitive events', 'Each card shows how the event works. Most start with a 50-question, 60-minute online test.', ['ap', 'cps', 'fs', 'lss', 'mle', 'pc', 'phl', 'pt', 'sm']],
 ['Anatomage Tournament', 'Not a HOSA event: a timed team identification contest on the Anatomage Table.', ['anat']]
 ];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
